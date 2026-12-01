@@ -38,18 +38,6 @@
             "name": "Free Street Pass",
             "price": "0",
             "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "West Africa Pro Pass",
-            "price": "4.99",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Lagos-to-D.C. VIP Founder Pass",
-            "price": "9.99",
-            "priceCurrency": "USD"
           }
         ]
       }
@@ -81,7 +69,7 @@
       </a>
       <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-slate-200">
         <a href="#routes" class="hover:text-amber-300">Routes</a>
-        <a href="#pricing" class="hover:text-amber-300">Pricing</a>
+        <a href="#pricing" class="hover:text-amber-300">Passes</a>
         <a href="#mobile-app" class="hover:text-amber-300">iOS &amp; Android</a>
       </nav>
       <div class="flex items-center gap-2">
@@ -111,7 +99,7 @@
             🚌 Play Free (Legs 1–3)
           </a>
           <a href="#pricing" class="btn-slab px-5 py-3.5 rounded-2xl bg-[#fff8ec] text-[#14233b] font-black text-base">
-            👑 View Pricing &amp; Passes
+            👑 View Passes
           </a>
         </div>
         <div class="flex flex-wrap gap-4 text-xs font-bold text-slate-300 pt-1">
@@ -167,15 +155,15 @@
   <section id="pricing" class="bg-[#0b152b] border-y border-white/10 py-14">
     <div class="max-w-6xl mx-auto px-4">
       <div class="text-center max-w-2xl mx-auto mb-10">
-        <h2 class="text-3xl md:text-4xl font-black">💳 Choose Your Ride Danfo Pass</h2>
-        <p class="text-slate-300 text-sm mt-2">Start driving Lagos for free. Unlock West Africa or the full Lagos-to-White-House campaign with a one-time pass.</p>
+        <h2 class="text-3xl md:text-4xl font-black">Choose Your Ride Danfo Pass</h2>
+        <p class="text-slate-300 text-sm mt-2">Start driving Lagos for free. Optional one-time Pro and VIP passes are planned so you can unlock more of the campaign later. They are not for sale yet.</p>
       </div>
       <div class="grid md:grid-cols-3 gap-6">
         <!-- Free -->
         <div class="slab rounded-3xl bg-[#fff8ec] text-[#14233b] p-6 flex flex-col justify-between">
           <div>
             <div class="text-xs font-black uppercase tracking-wider text-emerald-700">Free Street Pass</div>
-            <div class="text-4xl font-black mt-2">$0 <span class="text-sm font-bold opacity-70">/ ₦0</span></div>
+            <div class="text-4xl font-black mt-2">Free</div>
             <ul class="mt-4 space-y-2 text-xs font-bold">
               <li>✅ Lagos Legs 1–3 (Yaba, Balogun, Oyingbo, CMS)</li>
               <li>✅ Dangote Refinery &amp; Market Scenery</li>
@@ -192,7 +180,7 @@
         <div class="slab rounded-3xl bg-[#fff8ec] text-[#14233b] p-6 flex flex-col justify-between">
           <div>
             <div class="text-xs font-black uppercase tracking-wider text-amber-800">West Africa Pro Pass</div>
-            <div class="text-4xl font-black mt-2">$4.99 <span class="text-sm font-bold opacity-70">/ ₦4,500</span></div>
+            <div class="text-sm font-black mt-2 uppercase tracking-wide text-amber-800">Coming soon</div>
             <ul class="mt-4 space-y-2 text-xs font-bold">
               <li>✅ Everything in Free Street Pass</li>
               <li>✅ Unlocks Legs 4–10 (Nigeria + Ghana)</li>
@@ -200,9 +188,9 @@
               <li>✅ Aburi Mountains &amp; Aflao ECOWAS Border</li>
             </ul>
           </div>
-          <button type="button" onclick="openCheckout('pro', 'West Africa Pro Pass', '$4.99 / ₦4,500')"
-            class="btn-slab mt-6 py-3 rounded-xl bg-[#ffd27a] text-[#2a1800] font-black w-full">
-            Unlock Pro Pass
+          <button type="button" disabled aria-disabled="true"
+            class="btn-slab mt-6 py-3 rounded-xl bg-[#ffd27a] text-[#2a1800] font-black w-full opacity-80 cursor-not-allowed pointer-events-none">
+            Coming soon
           </button>
         </div>
 
@@ -211,17 +199,17 @@
           <span class="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-[#14233b] text-[#fde047] text-[10px] font-black uppercase">Most Popular</span>
           <div>
             <div class="text-xs font-black uppercase tracking-wider">👑 Lagos-to-D.C. VIP Founder</div>
-            <div class="text-4xl font-black mt-2">$9.99 <span class="text-sm font-bold opacity-75">/ ₦9,000</span></div>
+            <div class="text-sm font-black mt-2 uppercase tracking-wide">Coming soon</div>
             <ul class="mt-4 space-y-2 text-xs font-bold">
               <li>✅ All 14 Chained Legs (Lagos → White House)</li>
               <li>✅ Kotoka ⇄ Atlanta Hartsfield Border Plaza</li>
-              <li>✅ Country Music + Full Microsoft Voice Cast</li>
-              <li>✅ Lifetime Updates &amp; Founder Access Key</li>
+              <li>✅ Country music and in-game character voices</li>
+              <li>✅ Planned as an optional one-time pass (not for sale yet)</li>
             </ul>
           </div>
-          <button type="button" onclick="openCheckout('vip', 'Lagos-to-D.C. VIP Founder Pass', '$9.99 / ₦9,000')"
-            class="btn-slab mt-6 py-3 rounded-xl bg-[#14233b] text-white font-black w-full">
-            Unlock VIP Pass →
+          <button type="button" disabled aria-disabled="true"
+            class="btn-slab mt-6 py-3 rounded-xl bg-[#14233b] text-white font-black w-full opacity-80 cursor-not-allowed pointer-events-none">
+            Coming soon
           </button>
         </div>
       </div>
@@ -248,80 +236,20 @@
   <!-- Footer -->
   <footer class="mt-auto border-t border-white/10 py-6 text-center text-xs text-slate-400">
     © 2026 Ride Danfo • <a href="https://ridedanfo.fun" class="text-amber-400 font-bold">ridedanfo.fun</a> • Lagos → Ghana → Atlanta → Washington D.C.
+    <div class="mt-2 space-x-3">
+      <a href="./privacy/" class="text-amber-400 font-bold hover:text-amber-300">Privacy</a>
+      <a href="./terms/" class="text-amber-400 font-bold hover:text-amber-300">Terms</a>
+      <a href="./support/" class="text-amber-400 font-bold hover:text-amber-300">Support</a>
+    </div>
   </footer>
 
-  <!-- Paywall / Checkout Modal -->
-  <div id="checkout-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
-    <div class="slab rounded-3xl bg-[#fff8ec] text-[#14233b] w-full max-w-md p-5 space-y-3">
-      <div class="flex items-center justify-between border-b-2 border-[#14233b]/15 pb-2">
-        <div>
-          <div id="co-title" class="text-base font-black">Unlock VIP Pass</div>
-          <div id="co-price" class="text-xs font-bold text-amber-800">$9.99 / ₦9,000 one-time</div>
-        </div>
-        <button type="button" onclick="closeCheckout()" class="btn-slab w-8 h-8 rounded-lg bg-white text-xs font-black">✕</button>
-      </div>
-      <p class="text-xs font-semibold opacity-80">Choose a payment provider or enter an Access Key to unlock immediately:</p>
-      <div class="grid grid-cols-2 gap-2 text-xs">
-        <button type="button" onclick="payDemo('stripe')" class="btn-slab py-2.5 px-3 rounded-xl bg-[#635bff] text-white font-black">💳 Pay with Card (Stripe)</button>
-        <button type="button" onclick="payDemo('paystack')" class="btn-slab py-2.5 px-3 rounded-xl bg-[#00c3f7] text-[#082032] font-black">🇳🇬 Paystack (₦)</button>
-      </div>
-      <div class="flex gap-2 pt-2 border-t border-[#14233b]/15">
-        <input id="co-key" type="text" placeholder="Access Key (DANFO-VIP-2026 / DANFO-PRO-2026)" class="flex-1 px-3 py-2 rounded-xl border-2 border-[#14233b] bg-white text-xs font-bold outline-none">
-        <button type="button" onclick="redeemKey()" class="btn-slab px-4 py-2 rounded-xl bg-[#14233b] text-white text-xs font-black">Redeem</button>
-      </div>
-      <div id="co-msg" class="text-xs font-bold hidden"></div>
-    </div>
-  </div>
-
   <script>
-    let pendingTier = 'vip';
     function syncBadge() {
       const t = localStorage.getItem('rideDanfoTier') || 'free';
       const el = document.getElementById('nav-tier-badge');
       if (el) el.textContent = t === 'vip' ? '👑 VIP PASS' : t === 'pro' ? '✅ PRO PASS' : 'FREE PASS';
     }
     syncBadge();
-    function openCheckout(tier, title, price) {
-      pendingTier = tier;
-      document.getElementById('co-title').textContent = title;
-      document.getElementById('co-price').textContent = price + ' one-time';
-      document.getElementById('co-msg').classList.add('hidden');
-      const m = document.getElementById('checkout-modal');
-      m.classList.remove('hidden'); m.classList.add('flex');
-    }
-    function closeCheckout() {
-      const m = document.getElementById('checkout-modal');
-      m.classList.add('hidden'); m.classList.remove('flex');
-    }
-    function payDemo(provider) {
-      const msg = document.getElementById('co-msg');
-      msg.className = 'text-xs font-bold text-amber-800';
-      msg.textContent = `Connect your live ${provider.toUpperCase()} checkout URL in index.html, or use demo key DANFO-VIP-2026 below to test.`;
-      msg.classList.remove('hidden');
-    }
-    function redeemKey() {
-      const code = (document.getElementById('co-key').value || '').trim().toUpperCase();
-      const msg = document.getElementById('co-msg');
-      if (code === 'DANFO-VIP-2026' || code === 'FOUNDER') {
-        localStorage.setItem('rideDanfoTier', 'vip');
-        syncBadge();
-        msg.className = 'text-xs font-bold text-emerald-700';
-        msg.textContent = '👑 VIP Pass activated! Launching Ride Danfo 3D...';
-        msg.classList.remove('hidden');
-        setTimeout(() => { window.location.href = './play.html'; }, 800);
-      } else if (code === 'DANFO-PRO-2026') {
-        localStorage.setItem('rideDanfoTier', 'pro');
-        syncBadge();
-        msg.className = 'text-xs font-bold text-emerald-700';
-        msg.textContent = '✅ Pro Pass activated! Launching Ride Danfo 3D...';
-        msg.classList.remove('hidden');
-        setTimeout(() => { window.location.href = './play.html'; }, 800);
-      } else {
-        msg.className = 'text-xs font-bold text-red-600';
-        msg.textContent = 'Invalid Access Key. Try DANFO-VIP-2026 or DANFO-PRO-2026.';
-        msg.classList.remove('hidden');
-      }
-    }
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }

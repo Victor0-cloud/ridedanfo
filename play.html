@@ -20,6 +20,7 @@
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="./three.min.js"></script>
+  <script src="./polar-pass.js"></script>
   <style>
     * {
       box-sizing: border-box;
@@ -387,6 +388,9 @@
     }
     .cs-start:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
     .cs-foot { margin: 0; text-align: center; font-size: 10.5px; font-weight: 600; color: #94a3b8; }
+    .cs-legal { margin: 8px 0 0; text-align: center; font-size: 11px; font-weight: 700; color: #94a3b8; }
+    .cs-legal a { color: #7dd3fc; text-decoration: none; }
+    .cs-legal a:hover { color: #fde047; }
     #tilt-cal {
       position: absolute; left: 50%; transform: translateX(-50%);
       bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
@@ -597,6 +601,7 @@
       </div>
       <button type="button" id="cs-start" class="cs-start">Start with Circle + Auto-Drive ▶︎</button>
       <p class="cs-foot">You can change this later from 🎮 Controls or the C / P keys.</p>
+      <p class="cs-legal"><a href="./privacy/">Privacy</a> · <a href="./terms/">Terms</a> · <a href="./support/">Support</a></p>
     </div>
   </div>
 
@@ -604,7 +609,10 @@
 <!-- Top Status, Campaign Chapter & Telemetry Bar -->
     <div class="flex flex-wrap items-center justify-between gap-1.5 px-1 pb-1 border-b border-white/10 text-xs shrink-0">
       <div class="flex flex-wrap items-center gap-1.5">
-        <a href="./" id="btn-home" title="Back to Ride Danfo Welcome & Pricing" class="px-2 py-0.5 rounded-lg bg-amber-400 text-[#14233b] font-black text-[11px] hover:bg-amber-300">🏠 Home</a>
+        <a href="./" id="btn-home" title="Back to Ride Danfo welcome page" class="px-2 py-0.5 rounded-lg bg-amber-400 text-[#14233b] font-black text-[11px] hover:bg-amber-300">🏠 Home</a>
+        <a href="./privacy/" class="px-1.5 py-0.5 text-slate-300 text-[11px] font-bold hover:text-amber-300">Privacy</a>
+        <a href="./terms/" class="px-1.5 py-0.5 text-slate-300 text-[11px] font-bold hover:text-amber-300">Terms</a>
+        <a href="./support/" class="px-1.5 py-0.5 text-slate-300 text-[11px] font-bold hover:text-amber-300">Support</a>
         <span class="font-black tracking-tight text-amber-300">🚌 Ride Danfo 3D</span>
         <span id="chapter-badge" class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/40 font-bold text-[11px] text-amber-200">
           Leg 1/14 • Classic Run
@@ -862,13 +870,13 @@
         </div>
       </div>
 
-      <!-- Ride Danfo Paywall & Pricing Modal (Unlocks Legs 4-14) -->
+      <!-- Ride Danfo Pass modal (planned Pro / VIP unlocks; not for sale yet) -->
       <div id="paywall-modal" class="absolute inset-0 bg-[#0a1526]/85 z-40 hidden items-center justify-center p-2.5">
         <div class="slab-panel w-full max-w-md p-3.5 space-y-2.5 pointer-events-auto">
           <div class="flex items-center justify-between border-b-2 border-[#14233b]/15 pb-1.5">
             <div>
-              <div class="text-sm font-black text-[#14233b]">🔒 Unlock Full Ride Danfo Campaign</div>
-              <div id="paywall-sub" class="text-[11px] font-semibold opacity-75">Legs 1–3 are Free. Upgrade to unlock Nigeria, Ghana & USA!</div>
+              <div class="text-sm font-black text-[#14233b]">🔒 <span data-polar-web style="display:none">This route needs a pass</span><span data-polar-native>More campaign legs are planned</span></div>
+              <div id="paywall-sub" class="text-[11px] font-semibold opacity-75">Legs 1–3 are free to play. <span data-polar-web style="display:none">Unlock more routes with a one-time Pro or VIP pass.</span><span data-polar-native>Pro and VIP passes are coming soon.</span></div>
             </div>
             <button id="btn-paywall-close" type="button" class="slab-btn w-7 h-7 bg-[#fff8ec] text-xs flex items-center justify-center">✕</button>
           </div>
@@ -876,25 +884,27 @@
             <div class="p-2.5 rounded-xl border-2 border-[#14233b] bg-[#fff8ec] flex flex-col justify-between gap-2">
               <div>
                 <div class="font-black text-amber-800">WEST AFRICA PRO</div>
-                <div class="text-lg font-black text-[#14233b]">$4.99 <span class="text-[11px] font-bold opacity-70">/ ₦4,500</span></div>
-                <div class="text-[10px] opacity-80 mt-0.5">Unlocks Legs 1–10: Anambra Don P Hotel, Kano, Accra, Aburi & Koforidua</div>
+                <div data-polar-soon="pro" class="text-sm font-black text-amber-800 uppercase tracking-wide mt-0.5">Coming soon</div>
+                <div data-polar-web style="display:none" class="text-sm font-black text-amber-800 tracking-wide mt-0.5">$4.99 one-time</div>
+                <div class="text-[10px] opacity-80 mt-0.5"><span data-polar-web style="display:none">Unlocks</span><span data-polar-native>Planned to unlock</span> routes 4–8: Arcade Run, Ojuelegba–Yaba, Village Shuttle, Anambra &amp; Kano</div>
               </div>
-              <a href="#" data-pilot-notice="Purchases are disabled in this test build." class="slab-btn py-1.5 px-2 text-center bg-[#ffd27a] text-[#2a1800] text-[11px] block">Get Pro Pass → (disabled in test build)</a>
+              <a data-polar-buy="pro" href="#" target="_blank" rel="noopener" style="display:none" class="slab-btn py-1.5 px-2 text-center bg-[#46d27a] text-[#08351a] text-[11px] block">Buy Pro Pass — $4.99</a>
+              <div data-polar-owned="pro" style="display:none" class="slab-btn py-1.5 px-2 text-center bg-emerald-200 text-[#08351a] text-[11px]">✅ Pro unlocked</div>
+              <button data-polar-soon="pro" type="button" disabled aria-disabled="true" class="slab-btn py-1.5 px-2 text-center bg-[#ffd27a] text-[#2a1800] text-[11px] opacity-80 cursor-not-allowed pointer-events-none">Coming soon</button>
             </div>
             <div class="p-2.5 rounded-xl border-2 border-[#14233b] bg-gradient-to-b from-[#fef08a] to-[#fde047] flex flex-col justify-between gap-2">
               <div>
                 <div class="font-black text-[#14233b]">👑 LAGOS-TO-D.C. VIP</div>
-                <div class="text-lg font-black text-[#14233b]">$9.99 <span class="text-[11px] font-bold opacity-70">/ ₦9,000</span></div>
-                <div class="text-[10px] opacity-85 mt-0.5">All 14 Legs: Ghana ⇄ Atlanta Border, MARTA Run & White House Finale!</div>
+                <div data-polar-soon="vip" class="text-sm font-black text-[#14233b] uppercase tracking-wide mt-0.5">Coming soon</div>
+                <div data-polar-web style="display:none" class="text-sm font-black text-[#14233b] tracking-wide mt-0.5">$9.99 one-time</div>
+                <div class="text-[10px] opacity-85 mt-0.5"><span data-polar-web style="display:none">Everything in Pro, plus</span><span data-polar-native>Planned:</span> the Kotoka Border → Atlanta route</div>
               </div>
-              <a href="#" data-pilot-notice="Purchases are disabled in this test build." class="slab-btn py-1.5 px-2 text-center bg-[#46d27a] text-[#08351a] text-[11px] block">Get VIP Pass → (disabled in test build)</a>
+              <a data-polar-buy="vip" href="#" target="_blank" rel="noopener" style="display:none" class="slab-btn py-1.5 px-2 text-center bg-[#14233b] text-white text-[11px] block">Buy VIP Pass — $9.99</a>
+              <div data-polar-owned="vip" style="display:none" class="slab-btn py-1.5 px-2 text-center bg-[#14233b] text-[#fde047] text-[11px]">👑 VIP unlocked</div>
+              <button data-polar-soon="vip" type="button" disabled aria-disabled="true" class="slab-btn py-1.5 px-2 text-center bg-[#46d27a] text-[#08351a] text-[11px] opacity-80 cursor-not-allowed pointer-events-none">Coming soon</button>
             </div>
           </div>
-          <div class="flex items-center gap-1.5 pt-1 border-t border-[#14233b]/15">
-            <input id="paywall-key-input" type="text" placeholder="Access keys are disabled in this test build" class="flex-1 px-2.5 py-1.5 rounded-lg border-2 border-[#14233b] bg-white text-xs font-bold outline-none">
-            <button id="btn-paywall-unlock" type="button" class="slab-btn px-3 py-1.5 bg-[#14233b] text-white text-xs">Unlock</button>
-          </div>
-          <div id="paywall-msg" class="text-[11px] font-bold text-emerald-700 hidden"></div>
+          <div data-polar-web style="display:none" class="text-[11px] text-center opacity-80">Already paid? <a href="#" data-polar-restore class="font-black underline">Restore purchase</a> · Payments by Polar</div>
         </div>
       </div>
 
@@ -3308,7 +3318,7 @@
     function isTurboUnlocked() {
       try {
         return localStorage.getItem('rideDanfoTestMode') === '1' ||
-          ['pro', 'vip'].includes(localStorage.getItem('rideDanfoTier') || 'free');
+          ['pro', 'vip'].includes((window.RideDanfoPass && window.RideDanfoPass.getTier()) || 'free');
       } catch { return false; }
     }
 
@@ -9195,11 +9205,9 @@
     }
 
     const Paywall = {
+      // Tier comes only from server-confirmed Polar pass tokens (see polar-pass.js). Always 'free' in the Android app.
       getTier() {
-        try { return localStorage.getItem('rideDanfoTier') || 'free'; } catch { return 'free'; }
-      },
-      setTier(tier) {
-        try { localStorage.setItem('rideDanfoTier', tier); } catch {}
+        return (window.RideDanfoPass && window.RideDanfoPass.getTier()) || 'free';
       },
       requiredTier(idx) {
         const ch = STORY_CHAPTERS[idx];
@@ -9221,20 +9229,25 @@
     const paywallModal = document.getElementById('paywall-modal');
     function openPaywall(chTitle = '') {
       const sub = document.getElementById('paywall-sub');
-      if (sub && chTitle) sub.textContent = `"${chTitle}" requires a Pro or VIP Pass (Legs 1–3 are Free).`;
+      if (sub && chTitle) {
+        const web = !(window.RideDanfoPass && window.RideDanfoPass.isNative);
+        sub.textContent = web
+          ? `"${chTitle}" needs a Pro or VIP Pass. Legs 1–3 are free to play.`
+          : `"${chTitle}" is planned for a Pro or VIP Pass (coming soon). Legs 1–3 are free to play.`;
+      }
+      if (window.RideDanfoPass) window.RideDanfoPass.refreshUI();
       paywallModal.classList.remove('hidden');
       paywallModal.classList.add('flex');
     }
+    // A pass bought or restored (this tab or another tab) refreshes the turbo button and the route list.
+    window.addEventListener('ridedanfo:pass-changed', () => {
+      try { syncTurboBtn(); } catch {}
+      if (!routesModal.classList.contains('hidden')) renderRoutesModal();
+      if (window.RideDanfoPass) window.RideDanfoPass.refreshUI();
+    });
     document.getElementById('btn-paywall-close').addEventListener('click', () => {
       paywallModal.classList.add('hidden');
       paywallModal.classList.remove('flex');
-    });
-    // PILOT: unlock keys removed from the test build; the button only shows a notice.
-    document.getElementById('btn-paywall-unlock').addEventListener('click', () => {
-      const msgEl = document.getElementById('paywall-msg');
-      msgEl.textContent = 'Unlock keys and payments are disabled in this test build.';
-      msgEl.className = 'text-[11px] font-bold text-red-600';
-      msgEl.classList.remove('hidden');
     });
 
     function renderRoutesModal() {

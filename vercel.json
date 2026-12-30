@@ -1,4 +1,17 @@
 {
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.ridedanfo.fun"
+        }
+      ],
+      "destination": "https://ridedanfo.fun/:path*",
+      "statusCode": 308
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -6,6 +19,42 @@
         {
           "key": "Permissions-Policy",
           "value": "accelerometer=(self), gyroscope=(self), magnetometer=(self)"
+        }
+      ]
+    },
+    {
+      "source": "/aburi_mountain.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/usa",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/usa/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
         }
       ]
     }

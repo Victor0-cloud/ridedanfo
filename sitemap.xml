@@ -2,19 +2,27 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ridedanfo.fun/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://ridedanfo.fun/play.html</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://ridedanfo.fun/aburi_mountain.html</loc>
-    <lastmod>2026-11-20</lastmod>
+    <loc>https://ridedanfo.fun/guides/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://ridedanfo.fun/usa/index.html</loc>
-    <lastmod>2026-11-20</lastmod>
+    <loc>https://ridedanfo.fun/guides/routes-and-landmarks/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://ridedanfo.fun/guides/how-to-play/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://ridedanfo.fun/faq/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://ridedanfo.fun/privacy/</loc>

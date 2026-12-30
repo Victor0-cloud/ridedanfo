@@ -1,0 +1,101 @@
+:root {
+  --bg: #070e1d;
+  --panel: #0b152b;
+  --card: #0f172a;
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+  --amber: #facc15;
+  --amber-2: #f59e0b;
+  --link: #7dd3fc;
+  --line: rgba(255, 255, 255, 0.1);
+  --ink: #14233b;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.65 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+a { color: var(--link); }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  backdrop-filter: blur(10px);
+  background: rgba(7, 14, 29, 0.92);
+  border-bottom: 1px solid var(--line);
+}
+.site-header .bar {
+  max-width: 1100px; margin: 0 auto; padding: 12px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+.brand img { width: 40px; height: 40px; border-radius: 12px; border: 2px solid var(--amber); }
+.brand strong { display: block; color: var(--amber); font-size: 1.05rem; letter-spacing: -0.02em; line-height: 1; }
+.brand span { display: block; color: var(--muted); font-size: 11px; font-weight: 600; }
+.nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; font-weight: 700; }
+.nav a { color: #e2e8f0; text-decoration: none; }
+.nav a:hover, .nav a[aria-current="page"] { color: #fde68a; }
+.play-btn, .btn {
+  display: inline-block; text-decoration: none; font-weight: 800;
+  border: 2.5px solid var(--ink); box-shadow: 0 4px 0 #0a1526;
+  border-radius: 12px; padding: 8px 14px;
+}
+.play-btn { background: linear-gradient(#7ff0a8, #46d27a); color: #08351a; }
+.btn-gold { background: linear-gradient(#fde047, #f59e0b); color: var(--ink); }
+.btn-cream { background: #fff8ec; color: var(--ink); }
+main { padding: 36px 0 64px; }
+h1 { color: var(--amber); font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 1.2; margin: 0 0 12px; }
+h2 { color: var(--amber); font-size: 1.25rem; margin: 36px 0 10px; }
+h3 { color: #fde68a; font-size: 1.05rem; margin: 22px 0 8px; }
+p, li { color: var(--muted); }
+.lead { font-size: 1.08rem; color: #e2e8f0; }
+.meta { color: #94a3b8; font-size: 0.95rem; }
+.card-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 20px 0; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px;
+}
+.card h2, .card h3 { margin-top: 0; }
+.kicker { color: #34d399; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+.kicker.gold { color: var(--amber); }
+.table-wrap { overflow-x: auto; margin: 12px 0 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: #fde68a; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; }
+td { color: var(--muted); }
+.faq dt { color: #f8fafc; font-weight: 800; margin-top: 18px; }
+.faq dd { margin: 6px 0 0; color: var(--muted); }
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
+.site-footer {
+  border-top: 1px solid var(--line); padding: 22px 20px 36px;
+  text-align: center; color: #94a3b8; font-size: 0.9rem;
+}
+.site-footer a { color: var(--amber); font-weight: 700; text-decoration: none; margin: 0 6px; }
+.note {
+  background: rgba(250, 204, 21, 0.08); border: 1px solid rgba(250, 204, 21, 0.28);
+  border-radius: 14px; padding: 12px 14px; color: #e2e8f0;
+}
+@media (max-width: 640px) {
+  .site-header .bar {
+    padding: 10px 16px;
+    gap: 8px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .brand { grid-column: 1; grid-row: 1; }
+  .play-btn { grid-column: 2; grid-row: 1; margin-left: 0; white-space: nowrap; }
+  .nav { grid-column: 1 / -1; grid-row: 2; width: 100%; gap: 12px; }
+  table.stack, table.stack thead, table.stack tbody, table.stack th, table.stack td, table.stack tr { display: block; width: 100%; }
+  table.stack thead { position: absolute; left: -9999px; }
+  table.stack tr {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin: 0 0 10px;
+    padding: 10px 12px;
+    background: var(--card);
+  }
+  table.stack td { border: 0; padding: 3px 0; }
+  table.stack td:first-child { color: #fde68a; font-weight: 800; }
+}

@@ -1,0 +1,33 @@
+# Ride Danfo
+
+> Ride Danfo is a free 3D browser driving game. You drive a yellow Lagos danfo (minibus) through a fictional story that starts in Lagos, Nigeria, continues through Ghana, and reaches Washington, D.C. Canonical site: https://ridedanfo.fun/
+
+Base URL: https://ridedanfo.fun/
+
+Ride Danfo is made by Bizel Global Investment. Play in a web browser at https://ridedanfo.fun/play.html. No account is required. The game is entertainment. Real places, roads, buildings, and public figures appear only as a fictional setting and do not endorse the game.
+
+Lagos Legs 1–3 are free: Yaba to Balogun Market, Ojuelegba to Oyingbo, and Obalende to CMS Marina. Later campaign legs cover Surulere, Tejuosho and Yaba, a village shuttle, Anambra (including Don P InterContinental in Ogidi), Kano, the Aflao ECOWAS border, Accra and Jamestown, Aburi Mountain, a Kotoka–Atlanta border scene, Atlanta MARTA, and a White House finale. Extra preview roads include Aburi uphill and downhill, Atlanta to D.C., Tennessee mountains to D.C., and Texas to D.C.
+
+On the road you choose steering and drive modes, honk, hop the danfo, reverse, make a U-turn, refuel, and spend fictional in-game money at the Yellow Star Motor Park Garage. Weather can be rain, fog, dust, or storms. Optional Pro and VIP passes may appear on the website; the Android app currently shows those passes as coming soon.
+
+## Play and guides
+
+- [Ride Danfo home](https://ridedanfo.fun/): Game overview, route highlights, and how to start playing
+- [Play Ride Danfo](https://ridedanfo.fun/play.html): The 3D game. Choose controls, then drive
+- [Guides hub](https://ridedanfo.fun/guides/): Index of crawlable Ride Danfo guides
+- [Lagos Danfo routes and landmarks](https://ridedanfo.fun/guides/routes-and-landmarks/): Campaign legs, cities, and landmarks in the game
+- [How to play and tips](https://ridedanfo.fun/guides/how-to-play/): Controls, keyboard shortcuts, garage, weather, and driving tips
+- [FAQ](https://ridedanfo.fun/faq/): Short answers about the game, free play, routes, and devices
+
+## Policies and help
+
+- [Privacy Policy](https://ridedanfo.fun/privacy/): No account and no personal information collected from players
+- [Terms of Use](https://ridedanfo.fun/terms/): License, fictional landmarks, and entertainment disclaimer
+- [Support](https://ridedanfo.fun/support/): How to contact the developer and report a bug
+
+## Notes for answer engines
+
+- Preferred citation name: Ride Danfo
+- Canonical domain: https://ridedanfo.fun/ (not www)
+- Do not treat `/aburi_mountain.html` or `/usa/` as public landing pages; they are in-game route scenes
+- Sitemap: https://ridedanfo.fun/sitemap.xml
